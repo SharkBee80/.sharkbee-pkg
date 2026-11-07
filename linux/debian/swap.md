@@ -1,3 +1,11 @@
+## 检查当前 Swap 状态
+
+```bash
+sudo swapon --show
+# 或者
+free -h
+```
+
 ## 新建swap 内存交换分区
 
 - 可选工具 `GParted`
@@ -41,6 +49,55 @@ UUID=12345678-xxxx-xxxx-xxxx-123456789abc none swap sw 0 0
 
 ```sh
 sudo mount -a
+```
+
+---
+
+## 创建 Swap 文件
+
+```bash
+# 创建 2GB 的 swapfile 文件
+sudo dd if=/dev/zero of=/swapfile bs=1M count=4096
+# sudo fallocate -l 4G /swapfile
+```
+
+## 设置 Swap 文件权限
+
+```bash
+sudo chmod 600 /swapfile
+```
+
+## 启用 Swap 文件
+
+```bash
+# 格式化
+sudo mkswap /swapfile
+# 激活 Swap
+sudo swapon /swapfile
+```
+
+## 配置开机自动挂载
+
+1. 编辑 `/etc/fstab` 文件，添加以下内容：
+
+```bash
+/swapfile none swap sw 0 0
+```
+
+2. 命令行
+
+```bash
+echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
+```
+
+---
+
+## 关闭 Swap
+
+```bash
+sudo swapoff /swapfile
+sudo sed -i '/swapfile/d' /etc/fstab
+sudo rm -f /swapfile
 ```
 
 ---
