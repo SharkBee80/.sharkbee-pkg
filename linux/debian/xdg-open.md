@@ -12,7 +12,7 @@ nano ~/.local/share/applications/block-bitbrowser.desktop
 [Desktop Entry]
 Type=Application
 Name=BitBrowser Blocker
-Exec=true
+Exec=true %U
 NoDisplay=true
 MimeType=x-scheme-handler/bitbrowser;
 ```
